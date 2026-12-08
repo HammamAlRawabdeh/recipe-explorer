@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recipe Explorer | Home</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="logo">
+      <img src="images/logo.png" alt="Recipe Explorer logo" width="60">
+    </a>
+    <h1 class="site-title">Recipe Explorer</h1>
+    <button type="button" id="menu-btn" class="burger">&#9776; Menu</button>
+    <nav class="main-nav">
+      <ul class="menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="recipes.html">Recipes</a></li>
+        <li><a href="recipe-details.html">Recipe Details</a></li>
+        <li><a href="nutrition.html">Nutrition</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <img src="images/hero.jpg" alt="Colorful Mediterranean pasta salad" class="hero-img">
+      <div class="hero-text">
+        <h2>Discover. Cook. Eat Better.</h2>
+        <p>
+          Recipe Explorer helps you find new meals, explore different cuisines and
+          choose dishes that match your diet. Browse recipes, check their nutrition
+          and plan what to cook today.
+        </p>
+        <a href="recipes.html" class="btn">Explore Recipes</a>
+        <button type="button" id="random-meal-btn" class="btn">What Should I Eat Today?</button>
+        <p id="random-meal-result"></p>
+      </div>
+    </section>
+
+    <!-- Featured Categories -->
+    <section class="categories">
+      <h2>Featured Categories</h2>
+      <div class="cards">
+        <article class="card category-card">
+          <img src="images/cat-vegetarian.png" alt="Vegetarian dish">
+          <h3>Vegetarian</h3>
+          <p>Meat-free meals full of vegetables, grains and flavor.</p>
+        </article>
+        <article class="card category-card">
+          <img src="images/cat-vegan.png" alt="Vegan dish">
+          <h3>Vegan</h3>
+          <p>Plant-based dishes with no animal products at all.</p>
+        </article>
+        <article class="card category-card">
+          <img src="images/cat-seafood.png" alt="Seafood dish">
+          <h3>Seafood</h3>
+          <p>Fresh fish and shrimp recipes, light and rich in protein.</p>
+        </article>
+        <article class="card category-card">
+          <img src="images/cat-dessert.png" alt="Dessert dish">
+          <h3>Desserts</h3>
+          <p>Sweet treats and cakes for every special moment.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Featured Recipes -->
+    <section class="featured">
+      <h2>Featured Recipes</h2>
+      <div class="cards">
+        <article class="card recipe-card">
+          <img src="images/chicken-shawarma.jpg" alt="Chicken shawarma bowl with rice and salad">
+          <h3>Chicken Shawarma Bowl</h3>
+          <p>Spiced grilled chicken with rice, salad and garlic sauce.</p>
+          <a href="recipe-details.html" class="btn">View Recipe</a>
+        </article>
+        <article class="card recipe-card">
+          <img src="images/grilled-salmon.jpg" alt="Baked salmon with fennel and tomatoes">
+          <h3>Baked Salmon</h3>
+          <p>Salmon baked with fennel and cherry tomatoes.</p>
+          <a href="recipe-details.html" class="btn">View Recipe</a>
+        </article>
+        <article class="card recipe-card">
+          <img src="images/chocolate-cake.jpg" alt="Chocolate gateau cake">
+          <h3>Chocolate Gateau</h3>
+          <p>A rich chocolate cake, easy to make at home.</p>
+          <a href="recipe-details.html" class="btn">View Recipe</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Recipe of the Day -->
+    <section class="recipe-of-day">
+      <h2>Recipe of the Day</h2>
+      <article class="card">
+        <img src="images/chicken-shawarma.jpg" alt="Chicken shawarma bowl, recipe of the day">
+        <h3>Chicken Shawarma Bowl</h3>
+        <p>Watch how the final dish looks, then try it yourself!</p>
+        <video width="320" height="240" controls muted>
+          <source src="videos/recipe-of-the-day.mp4">
+          <source src="videos/recipe-of-the-day.webm">
+          <p>This browser does not support HTML5 video</p>
+        </video>
+        <p><a href="recipe-details.html" class="btn">View Details</a></p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <section class="footer-contact">
+      <h2>Contact Us</h2>
+      <p>Email: <a href="mailto:lay20231070@std.psut.edu.jo">lay20231070@std.psut.edu.jo</a></p>
+      <p>Princess Sumaya University for Technology, Amman, Jordan</p>
+    </section>
+    <section class="footer-social">
+      <h2>Follow Us</h2>
+      <ul class="social-links">
+        <!-- TODO: put the link of our real business Instagram page here -->
+        <li><a href="https://www.instagram.com/" target="_blank">Instagram</a></li>
+        <li><a href="https://www.facebook.com/" target="_blank">Facebook</a></li>
+        <li><a href="https://www.tiktok.com/" target="_blank">TikTok</a></li>
+      </ul>
+    </section>
+    <p class="copyright">&copy; 2026 Recipe Explorer &ndash; Group 11, PSUT. All rights reserved.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

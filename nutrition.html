@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recipe Explorer | Nutrition</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="logo">
+      <img src="images/logo.png" alt="Recipe Explorer logo" width="60">
+    </a>
+    <h1 class="site-title">Recipe Explorer</h1>
+    <button type="button" id="menu-btn" class="burger">&#9776; Menu</button>
+    <nav class="main-nav">
+      <ul class="menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="recipes.html">Recipes</a></li>
+        <li><a href="recipe-details.html">Recipe Details</a></li>
+        <li><a href="nutrition.html">Nutrition</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-intro">
+      <h2>Nutrition Explorer</h2>
+      <p>
+        On this page recipes are loaded live from a public recipe API using JavaScript.
+        For each recipe you can see its name, image, ingredients and estimated calories.
+        Press "Refresh" to load new recipes.
+      </p>
+    </section>
+
+    <section class="api-section">
+      <h2>Recipes from the API</h2>
+      <button type="button" id="refresh-btn" class="btn">Refresh</button>
+      <p id="api-status">Loading recipes&hellip;</p>
+
+      <!-- The JavaScript will add the recipe cards (at least 5) inside this div -->
+      <div class="cards" id="api-container"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <section class="footer-contact">
+      <h2>Contact Us</h2>
+      <p>Email: <a href="mailto:lay20231070@std.psut.edu.jo">lay20231070@std.psut.edu.jo</a></p>
+      <p>Princess Sumaya University for Technology, Amman, Jordan</p>
+    </section>
+    <section class="footer-social">
+      <h2>Follow Us</h2>
+      <ul class="social-links">
+        <!-- TODO: put the link of our real business Instagram page here -->
+        <li><a href="https://www.instagram.com/" target="_blank">Instagram</a></li>
+        <li><a href="https://www.facebook.com/" target="_blank">Facebook</a></li>
+        <li><a href="https://www.tiktok.com/" target="_blank">TikTok</a></li>
+      </ul>
+    </section>
+    <p class="copyright">&copy; 2026 Recipe Explorer &ndash; Group 11, PSUT. All rights reserved.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

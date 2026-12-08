@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recipe Explorer | Recipes</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="logo">
+      <img src="images/logo.png" alt="Recipe Explorer logo" width="60">
+    </a>
+    <h1 class="site-title">Recipe Explorer</h1>
+    <button type="button" id="menu-btn" class="burger">&#9776; Menu</button>
+    <nav class="main-nav">
+      <ul class="menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="recipes.html">Recipes</a></li>
+        <li><a href="recipe-details.html">Recipe Details</a></li>
+        <li><a href="nutrition.html">Nutrition</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-intro">
+      <h2>All Recipes</h2>
+      <p>Search, filter and sort our recipes to find the perfect meal for you.</p>
+    </section>
+
+    <!-- Search, Filter and Sort -->
+    <section class="recipe-tools">
+      <form id="filter-form">
+        <fieldset>
+          <legend>Search &amp; Filter</legend>
+
+          <label for="search">Search by name:</label>
+          <input type="text" id="search" name="search" placeholder="e.g. Chicken">
+          <br>
+
+          <label for="category">Category:</label>
+          <select id="category" name="category">
+            <option value="all" selected>All</option>
+            <option value="beef">Beef</option>
+            <option value="chicken">Chicken</option>
+            <option value="seafood">Seafood</option>
+            <option value="vegetarian">Vegetarian</option>
+            <option value="dessert">Dessert</option>
+          </select>
+          <br>
+
+          <label for="diet">Dietary preference:</label>
+          <select id="diet" name="diet">
+            <option value="all" selected>All</option>
+            <option value="vegetarian">Vegetarian</option>
+            <option value="vegan">Vegan</option>
+          </select>
+          <br>
+
+          <label for="max-time">Max preparation time (min):</label>
+          <input type="number" id="max-time" name="max-time" min="5" max="180" step="5" placeholder="e.g. 30">
+          <br>
+
+          <label for="max-calories">Max calories per serving:</label>
+          <input type="number" id="max-calories" name="max-calories" min="50" max="1500" step="50" placeholder="e.g. 500">
+          <br>
+
+          <label for="sort">Sort by:</label>
+          <select id="sort" name="sort">
+            <option value="az" selected>Name (A&ndash;Z)</option>
+            <option value="za">Name (Z&ndash;A)</option>
+            <option value="calories">Calories (low to high)</option>
+            <option value="time">Preparation time (short to long)</option>
+          </select>
+          <br>
+
+          <button type="reset" id="reset-btn">Clear</button>
+        </fieldset>
+      </form>
+    </section>
+
+    <!-- Recipes List -->
+    <section class="recipes-list">
+      <h2>Recipes</h2>
+      <div class="cards" id="recipes-container">
+        <article class="card recipe-card chicken">
+          <img src="images/chicken-shawarma.jpg" alt="Chicken shawarma bowl with rice and salad">
+          <h3 class="recipe-name">Chicken Shawarma Bowl</h3>
+          <p class="recipe-category">Category: Chicken</p>
+          <p>Spiced grilled chicken with rice, salad and garlic sauce.</p>
+          <p>Time: <span class="recipe-time">35</span> min</p>
+          <p>Calories: <span class="recipe-calories">520</span> kcal / serving</p>
+          <a href="recipe-details.html" class="btn">View Details</a>
+          <button type="button" class="btn fav-btn">Add to Favorites</button>
+        </article>
+        <article class="card recipe-card chicken">
+          <img src="images/lemon-chicken.jpg" alt="Chicken wings with cumin, lemon and garlic">
+          <h3 class="recipe-name">Lemon Garlic Chicken Wings</h3>
+          <p class="recipe-category">Category: Chicken</p>
+          <p>Crispy chicken wings with cumin, lemon and garlic.</p>
+          <p>Time: <span class="recipe-time">50</span> min</p>
+          <p>Calories: <span class="recipe-calories">430</span> kcal / serving</p>
+          <a href="recipe-details.html" class="btn">View Details</a>
+          <button type="button" class="btn fav-btn">Add to Favorites</button>
+        </article>
+        <article class="card recipe-card beef">
+          <img src="images/beef-burger.jpg" alt="Beef burger with cheese and lettuce">
+          <h3 class="recipe-name">Beef Burger</h3>
+          <p class="recipe-category">Category: Beef</p>
+          <p>Homemade beef burger with cheese, lettuce and tomato.</p>
+          <p>Time: <span class="recipe-time">25</span> min</p>
+          <p>Calories: <span class="recipe-calories">650</span> kcal / serving</p>
+          <a href="recipe-details.html" class="btn">View Details</a>
+          <button type="button" class="btn fav-btn">Add to Favorites</button>
+        </article>
+        <article class="card recipe-card beef">
+          <img src="images/beef-kofta.jpg" alt="Kofta burgers in buns">
+          <h3 class="recipe-name">Kofta Burgers</h3>
+          <p class="recipe-category">Category: Beef</p>
+          <p>Spiced minced beef kofta served as burgers.</p>
+          <p>Time: <span class="recipe-time">30</span> min</p>
+          <p>Calories: <span class="recipe-calories">480</span> kcal / serving</p>
+          <a href="recipe-details.html" class="btn">View Details</a>
+          <button type="button" class="btn fav-btn">Add to Favorites</button>
+        </article>
+        <article class="card recipe-card seafood">
+          <img src="images/grilled-salmon.jpg" alt="Baked salmon with fennel and tomatoes">
+          <h3 class="recipe-name">Baked Salmon</h3>
+          <p class="recipe-category">Category: Seafood</p>
+          <p>Salmon baked with fennel and cherry tomatoes.</p>
+          <p>Time: <span class="recipe-time">25</span> min</p>
+          <p>Calories: <span class="recipe-calories">410</span> kcal / serving</p>
+          <a href="recipe-details.html" class="btn">View Details</a>
+          <button type="button" class="btn fav-btn">Add to Favorites</button>
+        </article>
+        <article class="card recipe-card seafood">
+          <img src="images/shrimp-pasta.jpg" alt="Prawns stir fried with vegetables">
+          <h3 class="recipe-name">Prawn Stir-Fry</h3>
+          <p class="recipe-category">Category: Seafood</p>
+          <p>Quick prawns stir fried with vegetables and soy sauce.</p>
+          <p>Time: <span class="recipe-time">30</span> min</p>
+          <p>Calories: <span class="recipe-calories">560</span> kcal / serving</p>
+          <a href="recipe-details.html" class="btn">View Details</a>
+          <button type="button" class="btn fav-btn">Add to Favorites</button>
+        </article>
+        <article class="card recipe-card vegetarian">
+          <img src="images/veg-stir-fry.jpg" alt="Vegetable shepherd's pie with mashed potato top">
+          <h3 class="recipe-name">Vegetable Shepherd's Pie</h3>
+          <p class="recipe-category">Category: Vegetarian</p>
+          <p>Lentils and vegetables baked under creamy mashed potato.</p>
+          <p>Time: <span class="recipe-time">20</span> min</p>
+          <p>Calories: <span class="recipe-calories">350</span> kcal / serving</p>
+          <a href="recipe-details.html" class="btn">View Details</a>
+          <button type="button" class="btn fav-btn">Add to Favorites</button>
+        </article>
+        <article class="card recipe-card vegetarian vegan">
+          <img src="images/falafel-wrap.jpg" alt="Falafel pita sandwich with tahini sauce">
+          <h3 class="recipe-name">Falafel Pita Sandwich</h3>
+          <p class="recipe-category">Category: Vegetarian</p>
+          <p>Crispy falafel with salad and tahini in bread.</p>
+          <p>Time: <span class="recipe-time">40</span> min</p>
+          <p>Calories: <span class="recipe-calories">450</span> kcal / serving</p>
+          <a href="recipe-details.html" class="btn">View Details</a>
+          <button type="button" class="btn fav-btn">Add to Favorites</button>
+        </article>
+        <article class="card recipe-card dessert vegetarian">
+          <img src="images/chocolate-cake.jpg" alt="Chocolate gateau cake">
+          <h3 class="recipe-name">Chocolate Gateau</h3>
+          <p class="recipe-category">Category: Dessert</p>
+          <p>A soft and rich chocolate cake, easy to make at home.</p>
+          <p>Time: <span class="recipe-time">60</span> min</p>
+          <p>Calories: <span class="recipe-calories">380</span> kcal / serving</p>
+          <a href="recipe-details.html" class="btn">View Details</a>
+          <button type="button" class="btn fav-btn">Add to Favorites</button>
+        </article>
+        <article class="card recipe-card dessert vegetarian">
+          <img src="images/fruit-salad.jpg" alt="Passion fruit mousse in glasses">
+          <h3 class="recipe-name">Passion Fruit Mousse</h3>
+          <p class="recipe-category">Category: Dessert</p>
+          <p>Light and creamy mousse with fresh passion fruit.</p>
+          <p>Time: <span class="recipe-time">10</span> min</p>
+          <p>Calories: <span class="recipe-calories">150</span> kcal / serving</p>
+          <a href="recipe-details.html" class="btn">View Details</a>
+          <button type="button" class="btn fav-btn">Add to Favorites</button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <section class="footer-contact">
+      <h2>Contact Us</h2>
+      <p>Email: <a href="mailto:lay20231070@std.psut.edu.jo">lay20231070@std.psut.edu.jo</a></p>
+      <p>Princess Sumaya University for Technology, Amman, Jordan</p>
+    </section>
+    <section class="footer-social">
+      <h2>Follow Us</h2>
+      <ul class="social-links">
+        <!-- TODO: put the link of our real business Instagram page here -->
+        <li><a href="https://www.instagram.com/" target="_blank">Instagram</a></li>
+        <li><a href="https://www.facebook.com/" target="_blank">Facebook</a></li>
+        <li><a href="https://www.tiktok.com/" target="_blank">TikTok</a></li>
+      </ul>
+    </section>
+    <p class="copyright">&copy; 2026 Recipe Explorer &ndash; Group 11, PSUT. All rights reserved.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

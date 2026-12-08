@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recipe Explorer | Chicken Shawarma Bowl</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="logo">
+      <img src="images/logo.png" alt="Recipe Explorer logo" width="60">
+    </a>
+    <h1 class="site-title">Recipe Explorer</h1>
+    <button type="button" id="menu-btn" class="burger">&#9776; Menu</button>
+    <nav class="main-nav">
+      <ul class="menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="recipes.html">Recipes</a></li>
+        <li><a href="recipe-details.html">Recipe Details</a></li>
+        <li><a href="nutrition.html">Nutrition</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <article class="recipe-details">
+      <!-- Recipe Title -->
+      <section class="recipe-title">
+        <h2 id="recipe-name">Chicken Shawarma Bowl</h2>
+        <p>Category: <strong>Chicken</strong></p>
+      </section>
+
+      <!-- Image Gallery -->
+      <section class="gallery">
+        <h3>Gallery</h3>
+        <figure>
+          <img src="images/shawarma-1.jpg" alt="Chicken shawarma bowl served with rice">
+        </figure>
+        <figure>
+          <img src="images/shawarma-2.jpg" alt="Marinated chicken pieces before cooking">
+        </figure>
+        <figure>
+          <img src="images/shawarma-3.jpg" alt="Grilled chicken slices in a pan">
+        </figure>
+      </section>
+
+      <!-- Description -->
+      <section class="description">
+        <h3>Description</h3>
+        <p>
+          A tasty bowl inspired by the famous Middle Eastern street food. Chicken is
+          marinated in yogurt, lemon and warm spices, then grilled and served over rice
+          with a fresh salad and a creamy garlic sauce. It is filling, rich in protein
+          and great for lunch or dinner.
+        </p>
+      </section>
+
+      <!-- Recipe Information -->
+      <section class="recipe-info">
+        <h3>Recipe Information</h3>
+        <ul>
+          <li>Preparation time: <strong>20 min</strong></li>
+          <li>Cooking time: <strong>15 min</strong></li>
+          <li>Servings: <strong><span id="servings-count">2</span></strong></li>
+          <li>Cuisine: <strong>Middle Eastern</strong></li>
+        </ul>
+      </section>
+
+      <!-- Serving Adjustment -->
+      <section class="servings">
+        <h3>Adjust Servings</h3>
+        <label for="servings">Number of servings (1&ndash;5):</label>
+        <input type="number" id="servings" name="servings" value="2" min="1" max="5" step="1">
+      </section>
+
+      <!-- Ingredients -->
+      <section class="ingredients">
+        <h3>Ingredients</h3>
+        <p>Check each ingredient when it is ready.</p>
+        <ul id="ingredients-list">
+          <li>
+            <input type="checkbox" id="ing1">
+            <label for="ing1"><span class="qty">400</span> g chicken breast</label>
+          </li>
+          <li>
+            <input type="checkbox" id="ing2">
+            <label for="ing2"><span class="qty">1</span> cup rice</label>
+          </li>
+          <li>
+            <input type="checkbox" id="ing3">
+            <label for="ing3"><span class="qty">4</span> tbsp plain yogurt</label>
+          </li>
+          <li>
+            <input type="checkbox" id="ing4">
+            <label for="ing4"><span class="qty">1</span> lemon (juice)</label>
+          </li>
+          <li>
+            <input type="checkbox" id="ing5">
+            <label for="ing5"><span class="qty">3</span> garlic cloves</label>
+          </li>
+          <li>
+            <input type="checkbox" id="ing6">
+            <label for="ing6"><span class="qty">2</span> tsp shawarma spice mix</label>
+          </li>
+          <li>
+            <input type="checkbox" id="ing7">
+            <label for="ing7"><span class="qty">2</span> tbsp olive oil</label>
+          </li>
+          <li>
+            <input type="checkbox" id="ing8">
+            <label for="ing8"><span class="qty">2</span> tomatoes</label>
+          </li>
+          <li>
+            <input type="checkbox" id="ing9">
+            <label for="ing9"><span class="qty">1</span> cucumber</label>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Cooking Instructions -->
+      <section class="instructions">
+        <h3>Cooking Instructions</h3>
+        <ol>
+          <li>Cut the chicken into thin strips.</li>
+          <li>Mix the yogurt, lemon juice, garlic, spice mix and 1 tbsp olive oil.</li>
+          <li>Add the chicken to the mix and leave it for at least 15 minutes.</li>
+          <li>Cook the rice in salted water until soft.</li>
+          <li>Heat the rest of the oil in a pan and cook the chicken for 10&ndash;12 minutes.</li>
+          <li>Chop the tomatoes and cucumber to make a simple salad.</li>
+          <li>Put rice in a bowl, add the chicken and salad on top, and serve.</li>
+        </ol>
+      </section>
+
+      <!-- Nutrition Information -->
+      <section class="nutrition-info">
+        <h3>Nutrition Information</h3>
+        <table border="1">
+          <caption>Estimated values</caption>
+          <thead>
+            <tr>
+              <th>Nutrient</th>
+              <th>Per Serving</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Calories</td>
+              <td id="cal-serving">520 kcal</td>
+            </tr>
+            <tr>
+              <td>Protein</td>
+              <td id="protein">42 g</td>
+            </tr>
+            <tr>
+              <td>Carbohydrates</td>
+              <td id="carbs">55 g</td>
+            </tr>
+            <tr>
+              <td>Fat</td>
+              <td id="fat">14 g</td>
+            </tr>
+            <tr>
+              <td>Fiber</td>
+              <td id="fiber">3 g</td>
+            </tr>
+            <tr>
+              <td>Sugar</td>
+              <td id="sugar">5 g</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td>Total Calories (whole recipe)</td>
+              <td id="cal-total">1040 kcal</td>
+            </tr>
+          </tfoot>
+        </table>
+      </section>
+
+      <!-- Interactive Features -->
+      <section class="recipe-actions">
+        <button type="button" id="fav-btn" class="btn fav-btn">Add to Favorites</button>
+        <button type="button" id="calc-btn" class="btn">Calculate Nutrition</button>
+        <a href="recipes.html" class="btn">Back to Recipes</a>
+        <p id="calc-result"></p>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <section class="footer-contact">
+      <h2>Contact Us</h2>
+      <p>Email: <a href="mailto:lay20231070@std.psut.edu.jo">lay20231070@std.psut.edu.jo</a></p>
+      <p>Princess Sumaya University for Technology, Amman, Jordan</p>
+    </section>
+    <section class="footer-social">
+      <h2>Follow Us</h2>
+      <ul class="social-links">
+        <!-- TODO: put the link of our real business Instagram page here -->
+        <li><a href="https://www.instagram.com/" target="_blank">Instagram</a></li>
+        <li><a href="https://www.facebook.com/" target="_blank">Facebook</a></li>
+        <li><a href="https://www.tiktok.com/" target="_blank">TikTok</a></li>
+      </ul>
+    </section>
+    <p class="copyright">&copy; 2026 Recipe Explorer &ndash; Group 11, PSUT. All rights reserved.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

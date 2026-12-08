@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recipe Explorer | Contact</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="logo">
+      <img src="images/logo.png" alt="Recipe Explorer logo" width="60">
+    </a>
+    <h1 class="site-title">Recipe Explorer</h1>
+    <button type="button" id="menu-btn" class="burger">&#9776; Menu</button>
+    <nav class="main-nav">
+      <ul class="menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="recipes.html">Recipes</a></li>
+        <li><a href="recipe-details.html">Recipe Details</a></li>
+        <li><a href="nutrition.html">Nutrition</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-intro">
+      <h2>Contact Us</h2>
+      <p>Meet the team behind Recipe Explorer, or send us a message.</p>
+    </section>
+
+    <!-- Team Information -->
+    <section class="team">
+      <h2>Our Team &ndash; Group 11</h2>
+      <div class="cards">
+        <article class="card team-card">
+          <figure>
+            <img src="images/team-hammam.jpg" alt="Photo of Hammam Al-Rawabdeh">
+          </figure>
+          <h3>Hammam Al-Rawabdeh</h3>
+          <p>Role: Team Leader &amp; JavaScript</p>
+          <!-- TODO: add Hammam's university email -->
+          <p>Email: <a href="mailto:hammam@std.psut.edu.jo">hammam@std.psut.edu.jo</a></p>
+        </article>
+        <article class="card team-card">
+          <figure>
+            <img src="images/team-abdullah.jpg" alt="Photo of Abdullah Alnawaiseh">
+          </figure>
+          <h3>Abdullah Alnawaiseh</h3>
+          <p>Role: CSS &amp; Responsive Design</p>
+          <!-- TODO: add Abdullah's university email -->
+          <p>Email: <a href="mailto:abdullah@std.psut.edu.jo">abdullah@std.psut.edu.jo</a></p>
+        </article>
+        <article class="card team-card">
+          <figure>
+            <img src="images/team-layla.jpg" alt="Photo of Layla Shaban">
+          </figure>
+          <h3>Layla Shaban</h3>
+          <p>Role: HTML Structure &amp; Content</p>
+          <p>Email: <a href="mailto:lay20231070@std.psut.edu.jo">lay20231070@std.psut.edu.jo</a></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section class="contact-form">
+      <h2>Send Us a Message</h2>
+      <form id="contact-form" action="contact.html" method="post">
+        <fieldset>
+          <legend>Your Information</legend>
+
+          <label for="fullname">Full Name:</label>
+          <input type="text" id="fullname" name="fullname" placeholder="e.g. Sara Ahmad"
+                 minlength="3" maxlength="40" pattern="[A-Za-z ]+" required>
+          <span class="error" id="fullname-error"></span>
+          <br>
+
+          <label for="email">Email:</label>
+          <input type="email" id="email" name="email" placeholder="youremail@domain.jo" required>
+          <span class="error" id="email-error"></span>
+          <br>
+
+          <label for="phone">Phone (10 digits):</label>
+          <input type="text" id="phone" name="phone" placeholder="07XXXXXXXX"
+                 maxlength="10" pattern="[0-9]{10}" required>
+          <span class="error" id="phone-error"></span>
+          <br>
+
+          <label>Gender:</label>
+          <input type="radio" id="male" name="gender" value="male">
+          <label for="male">Male</label>
+          <input type="radio" id="female" name="gender" value="female">
+          <label for="female">Female</label>
+          <span class="error" id="gender-error"></span>
+          <br>
+
+          <label for="dob">Date of Birth:</label>
+          <input type="date" id="dob" name="dob" min="1940-01-01" max="2015-12-31" required>
+          <span class="error" id="dob-error"></span>
+          <br>
+
+          <label for="weight">Weight (kg):</label>
+          <input type="number" id="weight" name="weight" min="20" max="250" step="1" required>
+          <span class="error" id="weight-error"></span>
+          <br>
+
+          <label for="height">Height (cm):</label>
+          <input type="number" id="height" name="height" min="100" max="230" step="1" required>
+          <span class="error" id="height-error"></span>
+        </fieldset>
+
+        <fieldset>
+          <legend>Your Message</legend>
+
+          <label for="subject">Subject:</label>
+          <select id="subject" name="subject" required>
+            <option value="" selected>-- Choose a subject --</option>
+            <option value="recipe">Recipe question</option>
+            <option value="nutrition">Nutrition advice</option>
+            <option value="suggestion">Suggest a recipe</option>
+            <option value="other">Other</option>
+          </select>
+          <span class="error" id="subject-error"></span>
+          <br>
+
+          <label for="message">Message:</label><br>
+          <textarea id="message" name="message" rows="5" cols="40"
+                    minlength="10" maxlength="500" placeholder="Write your message here..." required></textarea>
+          <span class="error" id="message-error"></span>
+          <br>
+
+          <input type="checkbox" id="newsletter" name="newsletter">
+          <label for="newsletter">Send me new recipes by email</label>
+          <br>
+
+          <button type="submit" id="send-btn">Send</button>
+          <button type="reset" id="clear-btn">Clear</button>
+          <p id="form-message"></p>
+        </fieldset>
+      </form>
+    </section>
+
+    <!-- How to Reach Us -->
+    <section class="reach-us">
+      <h2>How to Reach Us?</h2>
+      <p>Princess Sumaya University for Technology, Khalil Al-Saket St, Al-Jubeiha, Amman, Jordan</p>
+      <div id="map">
+        <a href="https://www.google.com/maps?q=Princess+Sumaya+University+for+Technology" target="_blank">
+          <img src="images/map.png" alt="Map with a pin on Princess Sumaya University for Technology">
+        </a>
+      </div>
+      <p><a href="https://www.google.com/maps?q=Princess+Sumaya+University+for+Technology" target="_blank">Open in Google Maps</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <section class="footer-contact">
+      <h2>Contact Us</h2>
+      <p>Email: <a href="mailto:lay20231070@std.psut.edu.jo">lay20231070@std.psut.edu.jo</a></p>
+      <p>Princess Sumaya University for Technology, Amman, Jordan</p>
+    </section>
+    <section class="footer-social">
+      <h2>Follow Us</h2>
+      <ul class="social-links">
+        <!-- TODO: put the link of our real business Instagram page here -->
+        <li><a href="https://www.instagram.com/" target="_blank">Instagram</a></li>
+        <li><a href="https://www.facebook.com/" target="_blank">Facebook</a></li>
+        <li><a href="https://www.tiktok.com/" target="_blank">TikTok</a></li>
+      </ul>
+    </section>
+    <p class="copyright">&copy; 2026 Recipe Explorer &ndash; Group 11, PSUT. All rights reserved.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
