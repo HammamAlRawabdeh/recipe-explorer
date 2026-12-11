@@ -348,7 +348,8 @@ input:focus, select:focus, textarea:focus {
     grid-column: 2;
     grid-row: 1;
     width: 90%;
-    height: auto;
+    height: 750px;
+    object-fit: contain;
     border-radius: 8px;
     margin: 0 auto;
 }
@@ -1072,6 +1073,18 @@ color: #F5F0E8;
 }
 .featured .cards {
     grid-template-columns: repeat(2, 1fr);
+}
+.recipe-of-day .card img {
+    width: 900%;
+    height: 150px;
+    grid-column: 1;
+    grid-row: 1;
+}
+.recipe-of-day .card video {
+    width: 100%;
+    height: auto;
+    max-height: 150px;
+    object-fit: contain;
 }
 }
 @media (max-width: 480px) {
