@@ -85,11 +85,13 @@
           <span class="error" id="phone-error"></span>
           <br>
 
-          <label>Gender:</label>
-          <input type="radio" id="male" name="gender" value="male">
-          <label for="male">Male</label>
-          <input type="radio" id="female" name="gender" value="female">
-          <label for="female">Female</label>
+          <span id="gender-label">Gender:</span>
+          <span role="radiogroup" aria-labelledby="gender-label">
+            <input type="radio" id="male" name="gender" value="male">
+            <label for="male">Male</label>
+            <input type="radio" id="female" name="gender" value="female">
+            <label for="female">Female</label>
+          </span>
           <span class="error" id="gender-error"></span>
           <br>
 
@@ -144,9 +146,8 @@
       <h2>How to Reach Us?</h2>
       <p>Princess Sumaya University for Technology, Khalil Al-Saket St, Al-Jubeiha, Amman, Jordan</p>
       <div id="map">
-        <a href="https://www.google.com/maps?q=Princess+Sumaya+University+for+Technology" target="_blank">
-          <img src="images/map.png" alt="Map with a pin on Princess Sumaya University for Technology">
-        </a>
+        <iframe src="https://maps.google.com/maps?q=Princess%20Sumaya%20University%20for%20Technology&amp;z=15&amp;output=embed"
+                title="Map with a pin on Princess Sumaya University for Technology" loading="lazy"></iframe>
       </div>
       <p><a href="https://www.google.com/maps?q=Princess+Sumaya+University+for+Technology" target="_blank">Open in Google Maps</a></p>
     </section>
