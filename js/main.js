@@ -1,16 +1,11 @@
-/* =========================================================
-   Recipe Explorer - main.js
-   One script file shared by all 5 pages.
-   Each section first checks that its elements exist,
-   because getElementById() returns null on the other pages.
-   ========================================================= */
+// Recipe Explorer - one script shared by all five pages.
+// Each part checks that its elements exist before using them, because
+// getElementById() returns null on the pages that don't have them.
 
 
-/* ---------------------------------------------------------
-   0. HELPER FUNCTIONS (used by more than one section)
-   --------------------------------------------------------- */
+// ===== Helpers =====
 
-// Returns the position of value inside list, or -1 if it is not there.
+// Position of value in list, or -1 if it isn't there.
 function findInArray(list, value) {
   for (let i = 0; i < list.length; i++) {
     if (list[i] === value) {
@@ -20,8 +15,7 @@ function findInArray(list, value) {
   return -1;
 }
 
-// Reads the favorites array from localStorage.
-// localStorage only stores strings, so we use JSON.parse to get the array back.
+// localStorage can only hold strings, so the favorites list is saved as JSON text.
 function getFavorites() {
   const saved = localStorage.getItem("favorites");
   if (saved === null) {
@@ -30,12 +24,10 @@ function getFavorites() {
   return JSON.parse(saved);
 }
 
-// Saves the favorites array into localStorage as a JSON string.
 function saveFavorites(list) {
   localStorage.setItem("favorites", JSON.stringify(list));
 }
 
-// Changes the text of a favorite button to match its state.
 function updateFavButton(button, isFavorite) {
   if (isFavorite) {
     button.textContent = "Remove from Favorites";
@@ -46,15 +38,13 @@ function updateFavButton(button, isFavorite) {
 }
 
 
-/* ---------------------------------------------------------
-   1. BURGER MENU - show / hide the navigation (all pages)
-   --------------------------------------------------------- */
+// ===== Menu button (every page) =====
 
 const menuBtn = document.getElementById("menu-btn");
 const mainNav = document.querySelector(".main-nav");
 
 if (menuBtn !== null && mainNav !== null) {
-  // On small screens start with the menu closed.
+  // Phones and tablets start with the menu closed (768px is the same breakpoint as in style.css).
   if (window.innerWidth <= 768) {
     mainNav.style.display = "none";
     menuBtn.setAttribute("aria-expanded", "false");
@@ -72,7 +62,7 @@ if (menuBtn !== null && mainNav !== null) {
     }
   });
 
-  // If the window becomes wide again, always show the menu.
+  // If the menu was closed on a narrow window, bring it back when the window gets wide.
   window.addEventListener("resize", function () {
     if (window.innerWidth > 768) {
       mainNav.style.display = "";
@@ -82,9 +72,7 @@ if (menuBtn !== null && mainNav !== null) {
 }
 
 
-/* ---------------------------------------------------------
-   2. HOME PAGE - "What Should I Eat Today?" button
-   --------------------------------------------------------- */
+// ===== Home page: "What Should I Eat Today?" =====
 
 const randomMealBtn = document.getElementById("random-meal-btn");
 const randomMealResult = document.getElementById("random-meal-result");
@@ -104,8 +92,7 @@ if (randomMealBtn !== null && randomMealResult !== null) {
   ];
 
   randomMealBtn.addEventListener("click", function () {
-    // Math.random() gives a number from 0 up to (not including) 1.
-    // Multiplying by meals.length and rounding down gives an index 0..9.
+    // a random whole number from 0 to meals.length - 1
     const index = Math.floor(Math.random() * meals.length);
     randomMealResult.innerHTML = "Today you should try: <strong>" + meals[index] +
       "</strong>. <a href=\"recipes.html\">Find it in our recipes</a>";
@@ -113,23 +100,20 @@ if (randomMealBtn !== null && randomMealResult !== null) {
 }
 
 
-/* ---------------------------------------------------------
-   3. FAVORITES - "Add to Favorites" buttons (recipes + details)
-   --------------------------------------------------------- */
+// ===== Favorites (recipes and details pages) =====
 
 const favButtons = document.querySelectorAll(".fav-btn");
 
 for (const button of favButtons) {
-  // Find the recipe name for this button.
-  // On recipes.html the name is inside the same card (the button's parent).
-  // On recipe-details.html the name is the heading with id="recipe-name".
+  // On recipes.html the name is in the same card as the button.
+  // On the details page it's the heading with id="recipe-name".
   let nameElement = button.parentElement.querySelector(".recipe-name");
   if (nameElement === null) {
     nameElement = document.getElementById("recipe-name");
   }
   const recipeName = nameElement.textContent;
 
-  // When the page loads, show the correct text for recipes saved before.
+  // show the right text for recipes saved on an earlier visit
   updateFavButton(button, findInArray(getFavorites(), recipeName) !== -1);
 
   button.addEventListener("click", function () {
@@ -137,9 +121,9 @@ for (const button of favButtons) {
     const index = findInArray(favorites, recipeName);
 
     if (index === -1) {
-      favorites.push(recipeName);      // not saved yet -> add it
+      favorites.push(recipeName);
     } else {
-      favorites.splice(index, 1);      // already saved -> remove it
+      favorites.splice(index, 1);
     }
 
     saveFavorites(favorites);
@@ -148,9 +132,7 @@ for (const button of favButtons) {
 }
 
 
-/* ---------------------------------------------------------
-   4. RECIPES PAGE - search, filter and sort
-   --------------------------------------------------------- */
+// ===== Recipes page: search, filter and sort =====
 
 const filterForm = document.getElementById("filter-form");
 const recipesContainer = document.getElementById("recipes-container");
@@ -163,12 +145,11 @@ if (filterForm !== null && recipesContainer !== null) {
   const maxCaloriesInput = document.getElementById("max-calories");
   const sortSelect = document.getElementById("sort");
 
-  // A paragraph created with JS to tell the user how many recipes are shown.
+  // the "Showing X of Y recipes" line above the cards
   const resultsMessage = document.createElement("p");
-  resultsMessage.setAttribute("aria-live", "polite");   // screen readers announce changes
+  resultsMessage.setAttribute("aria-live", "polite");   // so screen readers read out the new count
   recipesContainer.parentElement.insertBefore(resultsMessage, recipesContainer);
 
-  // Small helpers that read data from a card.
   function getRecipeName(card) {
     return card.querySelector(".recipe-name").textContent;
   }
@@ -177,7 +158,7 @@ if (filterForm !== null && recipesContainer !== null) {
     return Number(card.querySelector(className).textContent);
   }
 
-  // true if card "a" should come before card "b" for the chosen sort.
+  // true if card a should go before card b
   function comesBefore(a, b, sortBy) {
     if (sortBy === "az") {
       return getRecipeName(a).localeCompare(getRecipeName(b)) < 0;
@@ -193,13 +174,13 @@ if (filterForm !== null && recipesContainer !== null) {
   function sortRecipes() {
     const sortBy = sortSelect.value;
 
-    // Copy the cards into a normal array so we can reorder them.
+    // querySelectorAll gives a NodeList, which can't be reordered, so copy the cards into an array
     const cards = [];
     for (const card of recipesContainer.querySelectorAll(".recipe-card")) {
       cards.push(card);
     }
 
-    // Selection sort: for every position, find the card that should go there.
+    // Selection sort: for each position, find the card that belongs there and swap it in.
     for (let i = 0; i < cards.length - 1; i++) {
       let best = i;
       for (let j = i + 1; j < cards.length; j++) {
@@ -212,8 +193,8 @@ if (filterForm !== null && recipesContainer !== null) {
       cards[best] = temp;
     }
 
-    // appendChild on an element that is already on the page MOVES it to the end.
-    // Appending all cards in sorted order puts them in that order on the page.
+    // appendChild moves a card that's already on the page, so appending
+    // them one by one in sorted order rearranges the grid.
     for (const card of cards) {
       recipesContainer.appendChild(card);
     }
@@ -223,7 +204,7 @@ if (filterForm !== null && recipesContainer !== null) {
     const searchText = searchInput.value.trim().toLowerCase();
     const category = categorySelect.value;
     const diet = dietSelect.value;
-    const maxTime = Number(maxTimeInput.value);          // empty box -> 0 -> no limit
+    const maxTime = Number(maxTimeInput.value);          // an empty box gives 0, which means no limit
     const maxCalories = Number(maxCaloriesInput.value);
 
     const cards = recipesContainer.querySelectorAll(".recipe-card");
@@ -231,7 +212,7 @@ if (filterForm !== null && recipesContainer !== null) {
 
     for (const card of cards) {
       const name = getRecipeName(card).toLowerCase();
-      const cardCategory = card.querySelector(".recipe-category").textContent.toLowerCase();  // "category: dessert"
+      const cardCategory = card.querySelector(".recipe-category").textContent.toLowerCase();
       const classes = card.className.split(" ");   // e.g. ["card", "recipe-card", "dessert", "vegetarian"]
       const time = getRecipeNumber(card, ".recipe-time");
       const calories = getRecipeNumber(card, ".recipe-calories");
@@ -241,8 +222,8 @@ if (filterForm !== null && recipesContainer !== null) {
       if (searchText !== "" && !name.includes(searchText)) {
         visible = false;
       }
-      // Category comes from the "Category: ..." text; diet comes from the card's classes,
-      // because a dessert can also be vegetarian.
+      // Category is read from the "Category: ..." text and not from the classes,
+      // because the dessert cards also have the vegetarian class (for the diet filter).
       if (category !== "all" && !cardCategory.includes(category)) {
         visible = false;
       }
@@ -257,7 +238,7 @@ if (filterForm !== null && recipesContainer !== null) {
       }
 
       if (visible) {
-        card.style.display = "";       // "" = go back to the CSS default
+        card.style.display = "";       // "" lets the CSS decide again
         shownCount++;
       } else {
         card.style.display = "none";
@@ -276,35 +257,31 @@ if (filterForm !== null && recipesContainer !== null) {
     filterRecipes();
   }
 
-  // One listener on the whole form catches typing in any field ("input")
-  // and choosing from any drop-down list ("change").
+  // Listening on the form catches typing ("input") and drop-down changes ("change") in every field.
   filterForm.addEventListener("input", updateRecipes);
   filterForm.addEventListener("change", updateRecipes);
 
-  // Pressing Enter must not reload the page.
+  // stop Enter from reloading the page
   filterForm.addEventListener("submit", function (e) {
     e.preventDefault();
   });
 
-  // The "reset" event happens BEFORE the browser clears the fields,
-  // so we wait (setTimeout 0) until they are cleared and then update.
+  // "reset" fires before the fields are actually cleared, so wait a moment before updating.
   filterForm.addEventListener("reset", function () {
     setTimeout(updateRecipes, 0);
   });
 
-  updateRecipes();   // apply the default sort (A-Z) when the page opens
+  updateRecipes();   // sort A-Z when the page opens
 }
 
 
-/* ---------------------------------------------------------
-   5. RECIPE DETAILS PAGE
-   --------------------------------------------------------- */
+// ===== Recipe details page =====
 
-// 5a. Ingredient checkboxes -> line-through
+// Ticking an ingredient crosses it out.
 const ingredientsList = document.getElementById("ingredients-list");
 
 if (ingredientsList !== null) {
-  const checkboxes = ingredientsList.getElementsByTagName("input");   // all inputs here are checkboxes
+  const checkboxes = ingredientsList.getElementsByTagName("input");   // every input in this list is a checkbox
 
   for (const box of checkboxes) {
     box.addEventListener("change", function () {
@@ -320,7 +297,7 @@ if (ingredientsList !== null) {
   }
 }
 
-// 5b. Serving adjustment (1 to 5) + 5c. Calculate Nutrition
+// Servings (1 to 5) and the "Calculate Nutrition" button
 const servingsInput = document.getElementById("servings");
 
 if (servingsInput !== null) {
@@ -328,26 +305,25 @@ if (servingsInput !== null) {
   const calTotal = document.getElementById("cal-total");
   const qtySpans = document.querySelectorAll(".qty");
 
-  // The quantities in the HTML are for the original number of servings (2).
-  // We save them once, so we always calculate from the original values.
+  // The amounts in the HTML are for 2 servings. We keep a copy of them,
+  // so every change is calculated from the originals.
   const originalServings = Number(servingsInput.value);
   const originalQuantities = [];
   for (const span of qtySpans) {
     originalQuantities.push(Number(span.textContent));
   }
 
-  // parseInt("740 kcal") reads the number at the start and ignores " kcal".
+  // parseInt("740 kcal") reads the 740 and ignores the " kcal" part.
   const caloriesPerServing = parseInt(document.getElementById("cal-serving").textContent);
 
-  // Error message element created with JS under the servings box.
   const servingsError = document.createElement("p");
   servingsError.style.color = "#FF6B6B";
   servingsError.setAttribute("aria-live", "polite");
   servingsInput.parentElement.appendChild(servingsError);
 
+  // returns 0 if the value isn't a whole number from 1 to 5
   function getServings() {
     const value = servingsInput.value;
-    // Only one digit from 1 to 5 is accepted.
     if (!/^[1-5]$/.test(value)) {
       return 0;
     }
@@ -368,10 +344,9 @@ if (servingsInput !== null) {
     }
     servingsCount.textContent = servings;
     calTotal.textContent = (caloriesPerServing * servings) + " kcal";
-    calcResult.style.display = "none";   // old result is no longer correct -> hide it
+    calcResult.style.display = "none";   // the old totals were for a different number of servings
   });
 
-  // 5c. "Calculate Nutrition" - totals for the chosen number of servings.
   const calcBtn = document.getElementById("calc-btn");
   const calcResult = document.getElementById("calc-result");
   calcResult.style.display = "none";     // hidden until the button is clicked
@@ -399,9 +374,7 @@ if (servingsInput !== null) {
 }
 
 
-/* ---------------------------------------------------------
-   6. NUTRITION PAGE - recipes from TheMealDB public API
-   --------------------------------------------------------- */
+// ===== Nutrition page: recipes from TheMealDB =====
 
 const apiContainer = document.getElementById("api-container");
 
@@ -413,7 +386,7 @@ if (apiContainer !== null) {
 
   apiStatus.setAttribute("aria-live", "polite");
 
-  // Builds one recipe card (an <article>) from one meal object of the API.
+  // Turns one meal object from the API into a recipe card.
   function createMealCard(meal) {
     const card = document.createElement("article");
     card.className = "card recipe-card";
@@ -425,7 +398,7 @@ if (apiContainer !== null) {
     const title = document.createElement("h3");
     title.textContent = meal.strMeal;
 
-    // Some meals come back with null for category or cuisine, so we use a default text.
+    // A few meals have null here, which would show up as "null" on the card.
     let category = meal.strCategory;
     let cuisine = meal.strArea;
     if (!category) {
@@ -440,8 +413,8 @@ if (apiContainer !== null) {
     const ingredientsTitle = document.createElement("p");
     ingredientsTitle.innerHTML = "<strong>Ingredients:</strong>";
 
-    // The API gives up to 20 ingredients in separate keys:
-    // strIngredient1 ... strIngredient20 and strMeasure1 ... strMeasure20.
+    // Ingredients come in separate keys, strIngredient1 to strIngredient20 (same for strMeasure).
+    // The unused ones are empty or null, so they're skipped.
     const list = document.createElement("ul");
     for (let i = 1; i <= 20; i++) {
       const ingredient = meal["strIngredient" + i];
@@ -462,7 +435,7 @@ if (apiContainer !== null) {
 
     card.append(img, title, info, ingredientsTitle, list, calories);
 
-    // Some meals have a link to the original recipe.
+    // not every meal links to its original recipe
     if (meal.strSource) {
       const link = document.createElement("a");
       link.href = meal.strSource;
@@ -476,21 +449,21 @@ if (apiContainer !== null) {
   }
 
   async function loadRecipes() {
-    apiContainer.innerHTML = "";        // remove the old cards
-    refreshBtn.setAttribute("disabled", "");   // stop double clicks while loading
+    apiContainer.innerHTML = "";
+    refreshBtn.setAttribute("disabled", "");   // no double clicks while loading
 
     const shownIds = [];
     let attempts = 0;
 
     try {
-      // random.php returns ONE meal, so we ask several times.
-      // We skip a meal if we already have it (same id).
+      // random.php returns only one meal, so we call it a few times and skip repeats.
+      // The 12-try limit stops the loop if the API keeps sending meals we already have.
       while (shownIds.length < NUMBER_OF_RECIPES && attempts < 12) {
         attempts++;
         apiStatus.textContent = "Loading recipe " + (shownIds.length + 1) + " of " + NUMBER_OF_RECIPES + "...";
 
         const res = await fetch(API_URL);
-        const data = await res.json();      // JSON text -> JavaScript object
+        const data = await res.json();
 
         if (data.meals !== null) {
           const meal = data.meals[0];
@@ -510,38 +483,36 @@ if (apiContainer !== null) {
   }
 
   refreshBtn.addEventListener("click", loadRecipes);
-  loadRecipes();     // load the first recipes when the page opens
+  loadRecipes();
 }
 
 
-/* ---------------------------------------------------------
-   7. CONTACT PAGE - form validation with RegEx + JS
-   --------------------------------------------------------- */
+// ===== Contact page: form validation =====
 
 const contactForm = document.getElementById("contact-form");
 
 if (contactForm !== null) {
-  // Turn off the browser's own bubbles so OUR JavaScript messages are shown.
-  // (The HTML pattern/required attributes are still there as a first check.)
+  // Turn off the browser's own popups so our messages show instead.
+  // The required/pattern attributes stay in the HTML as a fallback if JavaScript is off.
   contactForm.setAttribute("novalidate", "");
 
   const formMessage = document.getElementById("form-message");
 
-  // Make every error <span> red and announced by screen readers.
+  // red error text that screen readers read out
   const errorSpans = document.querySelectorAll(".error");
   for (const span of errorSpans) {
     span.style.color = "#FF6B6B";
     span.setAttribute("aria-live", "polite");
   }
 
-  // Shows (or clears) the error for one field.
-  // fieldId is the input id; its error span has id fieldId + "-error".
+  // Shows the message under a field, or clears it when message is "".
+  // The error span's id is the field id + "-error". Returns true if the field is valid.
   function showError(fieldId, message) {
     const field = document.getElementById(fieldId);
     const errorSpan = document.getElementById(fieldId + "-error");
     errorSpan.textContent = message;
 
-    if (field !== null) {
+    if (field !== null) {    // gender has no single input with that id
       if (message === "") {
         field.style.borderColor = "";
         field.setAttribute("aria-invalid", "false");
@@ -550,7 +521,7 @@ if (contactForm !== null) {
         field.setAttribute("aria-invalid", "true");
       }
     }
-    return message === "";    // true = this field is valid
+    return message === "";
   }
 
   function validateName() {
@@ -573,7 +544,7 @@ if (contactForm !== null) {
 
   function validatePhone() {
     const value = document.getElementById("phone").value.trim();
-    const pattern = /^07\d{8}$/;      // 07 + 8 digits = 10 digits
+    const pattern = /^07\d{8}$/;      // 07 and then 8 more digits (10 in total)
     if (!pattern.test(value)) {
       return showError("phone", "Phone must be 10 digits and start with 07.");
     }
@@ -590,19 +561,19 @@ if (contactForm !== null) {
   }
 
   function validateDob() {
-    const value = document.getElementById("dob").value;   // format "YYYY-MM-DD" or ""
+    const value = document.getElementById("dob").value;   // "YYYY-MM-DD", or "" when empty
     const pattern = /^\d{4}-\d{2}-\d{2}$/;
     if (!pattern.test(value)) {
       return showError("dob", "Please enter your date of birth.");
     }
-    // Dates in "YYYY-MM-DD" format can be compared as strings.
+    // Dates written as YYYY-MM-DD compare correctly as plain strings.
     if (value < "1940-01-01" || value > "2015-12-31") {
       return showError("dob", "Date of birth must be between 1940 and 2015.");
     }
     return showError("dob", "");
   }
 
-  // Weight and height use the same rules, so one function checks both.
+  // shared by weight and height
   function validateNumber(fieldId, min, max, label) {
     const value = document.getElementById(fieldId).value.trim();
     if (!/^\d+$/.test(value)) {
@@ -638,11 +609,10 @@ if (contactForm !== null) {
     return showError("message", "");
   }
 
-  // Errors first appear when the user presses Send (the "submit" event below).
-  // After that, while the user types or chooses ("input" event), we check the
-  // field again, so its error disappears as soon as it becomes correct.
-  // (We do NOT check on "blur": an error appearing on blur pushes the page down,
-  //  and the Send/Clear button can move away from the mouse before the click ends.)
+  // Errors first show up when Send is pressed. After that, a field is checked
+  // again while the user types, so its error goes away as soon as it's fixed.
+  // (We don't check on blur: the error text pushed the page down and the
+  // Send/Clear buttons moved away before the click finished.)
   function recheckOnInput(inputId, errorId, validator) {
     document.getElementById(inputId).addEventListener("input", function () {
       if (document.getElementById(errorId).textContent !== "") {
@@ -663,9 +633,9 @@ if (contactForm !== null) {
   recheckOnInput("message", "message-error", validateMessage);
 
   contactForm.addEventListener("submit", function (e) {
-    e.preventDefault();    // Phase 1 has no server, so never really send the form
+    e.preventDefault();    // no server in Phase 1, so the form is never really sent
 
-    // Run ALL checks (not stop at the first error) so every message is shown.
+    // Run every check instead of stopping at the first error, so all the messages show at once.
     const results = [
       validateName(), validateEmail(), validatePhone(), validateGender(), validateDob(),
       validateWeight(), validateHeight(), validateSubject(), validateMessage()
@@ -688,7 +658,7 @@ if (contactForm !== null) {
     }
   });
 
-  // The Clear button also removes all error messages and red borders.
+  // Clear also removes the error messages and red borders.
   contactForm.addEventListener("reset", function () {
     const fieldIds = ["fullname", "email", "phone", "gender", "dob", "weight", "height", "subject", "message"];
     for (const id of fieldIds) {

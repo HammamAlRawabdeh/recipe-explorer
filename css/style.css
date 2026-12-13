@@ -1,6 +1,9 @@
-/* Recipe Explorer - Main Stylesheet*/
+/* Recipe Explorer - styles for all five pages.
+   Written mobile-first: the rules are for phones, and the media queries at
+   the bottom adjust the layout for tablets (481px+) and desktops (769px+). */
 
-/* 1. General Page Styling */
+
+/* General */
 
 body {
     margin: 0;
@@ -10,23 +13,14 @@ body {
     line-height: 1.6;
 }
 
-
-/* 2. Headings */
-
 h1, h2, h3, h4 {
     color: #F5F0E8;
     font-weight: bold;
 }
 
-
-/* 3. Paragraphs */
-
 p {
     color: #B6B0A6;
 }
-
-
-/* 4. Links */
 
 a {
     color: #E87536;
@@ -38,20 +32,13 @@ a:hover {
     text-decoration: underline;
 }
 
-
-/* 5. Images */
-
 img {
     max-width: 100%;
     height: auto;
 }
 
-
-/* 6. Buttons */
-/* White text needs a contrast of at least 4.5:1 (WCAG AA).
-   #B5501C gives 5.09:1 and the hover colour #9E4515 gives 6.33:1.
-   (The lighter brand orange #E87536 stays for links and headings on the dark background.) */
-
+/* Buttons use a darker orange than the links: white text on #E87536 only has
+   a 3:1 contrast, #B5501C gets 5.09:1 (6.33:1 on hover). */
 button {
     background-color: #B5501C;
     color: #FFFFFF;
@@ -66,9 +53,6 @@ button:hover {
     background-color: #9E4515;
 }
 
-
-/* 7. Form Controls */
-
 input, select, textarea {
     background-color: #292E32;
     color: #F5F0E8;
@@ -81,9 +65,8 @@ input:focus, select:focus, textarea:focus {
     outline: 2px solid #E87536;
 }
 
-/* 2. Header and Navigation */
 
-/* Main Header */
+/* Header and navigation */
 
 .site-header {
     background-color: #1B1F22;
@@ -95,33 +78,21 @@ input:focus, select:focus, textarea:focus {
     border-bottom: 2px solid #292E32;
 }
 
-
-/* Website Logo */
-
 .logo img {
     width: 55px;
     height: 55px;
     border-radius: 50%;
 }
 
-
-/* Website Title */
-
 .site-title {
     font-size: 20px;
     margin: 0;
 }
 
-
-/* Navigation Container */
-
 .main-nav {
     margin-left: auto;
     width: 100%;
 }
-
-
-/* Navigation List (phone: one link under the other) */
 
 .menu {
     display: flex;
@@ -133,9 +104,6 @@ input:focus, select:focus, textarea:focus {
     padding: 0;
 }
 
-
-/* Navigation Links */
-
 .menu a {
     color: #F5F0E8;
     font-size: 15px;
@@ -143,17 +111,12 @@ input:focus, select:focus, textarea:focus {
     transition: color 0.3s;
 }
 
-
-/* Navigation Hover */
-
 .menu a:hover {
     color: #E87536;
     text-decoration: none;
 }
 
-
-/* Menu Button (shown on phones and tablets, hidden on desktop - see media queries) */
-
+/* only shown on phones and tablets */
 .burger {
     display: block;
     background-color: #292E32;
@@ -161,9 +124,8 @@ input:focus, select:focus, textarea:focus {
     color: #F5F0E8;
 }
 
-/*3. Homepage - Hero section*/
 
-/* Main Hero Layout */
+/* Home page */
 
 .hero {
     display: flex;
@@ -175,25 +137,16 @@ input:focus, select:focus, textarea:focus {
     background-color: #1B1F22;
 }
 
-
-/* Hero Image */
-
 .hero-img {
     width: 85%;
     height: auto;
     border-radius: 12px;
 }
 
-
-/* Hero Text Container */
-
 .hero-text {
     flex: 1;
     width: 100%;
 }
-
-
-/* Hero Main Heading */
 
 .hero-text h2 {
     font-size: 42px;
@@ -201,17 +154,11 @@ input:focus, select:focus, textarea:focus {
     margin-bottom: 20px;
 }
 
-
-/* Hero Description */
-
 .hero-text p {
     font-size: 16px;
     line-height: 1.8;
     margin-bottom: 25px;
 }
-
-
-/* Hero Buttons */
 
 .hero-text .btn {
     display: inline-block;
@@ -223,15 +170,10 @@ input:focus, select:focus, textarea:focus {
     font-weight: bold;
 }
 
-
-/* Hero Button Hover */
-
 .hero-text .btn:hover {
     background-color: #9E4515;
     text-decoration: none;
 }
-
-/*4. Featured Categories */
 
 .categories {
     padding: 40px;
@@ -267,8 +209,6 @@ input:focus, select:focus, textarea:focus {
     color: #E87536;
     margin-bottom: 10px;
 }
-
-/*4. Featured Recipes */
 
 .featured {
     padding: 40px;
@@ -318,8 +258,6 @@ input:focus, select:focus, textarea:focus {
     text-decoration: none;
 }
 
-/* Recipe of the Day */
-
 .recipe-of-day {
     padding: 20px;
     background-color: #111315;
@@ -330,8 +268,8 @@ input:focus, select:focus, textarea:focus {
     margin-bottom: 20px;
 }
 
-/* Phone and tablet: one column, in the same order as the HTML
-   (image, title, text, video, button). Desktop layout is in the media queries. */
+/* One column on phones and tablets, in the same order as the HTML.
+   On desktop the image and the video go side by side (see the media queries). */
 .recipe-of-day .card {
     display: grid;
     grid-template-columns: 1fr;
@@ -417,14 +355,15 @@ input:focus, select:focus, textarea:focus {
 }
 
 .site-footer .copyright {
-    grid-column: 1 / -1;     /* from the first to the last column, for 1 or 2 columns */
+    grid-column: 1 / -1;     /* full width, however many columns the footer has */
     text-align: center;
     border-top: 1px solid #454B50;
     padding-top: 15px;
     margin-bottom: 0;
 }
 
-/* Recipes Page Introduction */
+
+/* Intro at the top of the recipes, nutrition and contact pages */
 
 .page-intro {
     padding: 30px;
@@ -436,7 +375,8 @@ input:focus, select:focus, textarea:focus {
     margin-bottom: 10px;
 }
 
-/* Search and Filter */
+
+/* Recipes page */
 
 .recipe-tools {
     padding: 15px;
@@ -453,7 +393,7 @@ input:focus, select:focus, textarea:focus {
 }
 
 .recipe-tools legend {
-color: #F5F0E8;
+    color: #F5F0E8;
     font-size: 18px;
     font-weight: bold;
     padding: 0 12px;
@@ -480,8 +420,6 @@ color: #F5F0E8;
     border-radius: 6px;
 }
 
-/* Recipes List */
-
 .recipes-list {
     padding: 20px 30px;
 }
@@ -506,7 +444,8 @@ color: #F5F0E8;
     border-radius: 8px;
 }
 
-/* RECIPE DETAILS PAGE */
+
+/* Recipe details page */
 
 .recipe-details {
     width: 90%;
@@ -514,8 +453,6 @@ color: #F5F0E8;
     margin: 0 auto;
     padding: 30px 0;
 }
-
-/* Recipe Title */
 
 .recipe-title {
     margin-bottom: 25px;
@@ -537,8 +474,6 @@ color: #F5F0E8;
     color: #E87536;
 }
 
-/* Image Gallery */
-
 .gallery {
     margin-bottom: 20px;
 }
@@ -555,7 +490,7 @@ color: #F5F0E8;
 }
 
 .gallery h3 {
-    grid-column: 1 / -1;     /* the heading spans all columns */
+    grid-column: 1 / -1;     /* the heading gets a row to itself */
 }
 
 .gallery figure {
@@ -570,9 +505,8 @@ color: #F5F0E8;
     border: 1px solid #454B50;
 }
 
-/* Description and Recipe Information */
-
-/* Phone: each box takes the full width. Desktop: two boxes side by side (media queries). */
+/* The info boxes below are full width on phones and two per row on desktop
+   (see the media queries). */
 .description,
 .recipe-info {
     display: block;
@@ -586,22 +520,16 @@ color: #F5F0E8;
     border-radius: 12px;
 }
 
-/* Section Headings */
-
 .description h3,
 .recipe-info h3 {
     color: #E87536;
     margin-bottom: 15px;
 }
 
-/* Description Text */
-
 .description p {
     color: #B6B0A6;
     line-height: 1.6;
 }
-
-/* Recipe Information List */
 
 .recipe-info ul {
     padding-left: 20px;
@@ -615,9 +543,6 @@ color: #F5F0E8;
 .recipe-info strong {
     color: #F5F0E8;
 }
-
-
-/* Adjust Servings */
 
 .servings {
     background-color: #1B1F22;
@@ -646,9 +571,6 @@ color: #F5F0E8;
     width: 65px;
 }
 
-
-/* Ingredients and Cooking Instructions */
-
 .ingredients,
 .instructions {
     display: block;
@@ -663,22 +585,16 @@ color: #F5F0E8;
     border-radius: 12px;
 }
 
-/* Section Headings */
-
 .ingredients h3,
 .instructions h3 {
     color: #E87536;
     margin-bottom: 15px;
 }
 
-/* Ingredients Text */
-
 .ingredients p {
     color: #B6B0A6;
     margin-bottom: 12px;
 }
-
-/* Ingredients List */
 
 .ingredients ul {
     list-style: none;
@@ -690,8 +606,8 @@ color: #F5F0E8;
     margin-bottom: 10px;
 }
 
-/* Cooking Instructions */
-
+/* The list's own numbers are hidden and a CSS counter draws
+   each step number inside an orange circle instead. */
 .instructions ol {
     list-style: none;
     padding: 0;
@@ -721,10 +637,6 @@ color: #F5F0E8;
     flex-shrink: 0;
 }
 
-
-
-/* Nutrition Information */
-
 .nutrition-info {
     display: block;
     vertical-align: top;
@@ -742,8 +654,6 @@ color: #F5F0E8;
     color: #E87536;
     margin-bottom: 15px;
 }
-
-/* Nutrition Table */
 
 .nutrition-info table {
     width: 100%;
@@ -774,8 +684,6 @@ color: #F5F0E8;
     font-weight: bold;
 }
 
-/* Recipe Actions */
-
 .recipe-actions {
     display: block;
     vertical-align: top;
@@ -795,8 +703,6 @@ color: #F5F0E8;
     margin-bottom: 20px;
 }
 
-/* Action Buttons */
-
 .recipe-actions .btn {
     display: inline-block;
     background-color: #B5501C;
@@ -813,8 +719,6 @@ color: #F5F0E8;
     background-color: #9E4515;
 }
 
-/* Calculation Result */
-
 #calc-result {
     background-color: #292E32;
     color: #F5F0E8;
@@ -824,17 +728,19 @@ color: #F5F0E8;
     border-radius: 8px;
 }
 
+
+/* Nutrition page */
+
 #api-container {
     display: grid;
     grid-template-columns: 1fr;
     gap: 25px;
 }
 
-/* Ingredient lists inside the API cards: left-aligned so the bullets line up */
+/* The cards are centered, but the ingredient lists read better left-aligned */
 #api-container ul {
     text-align: left;
 }
-/* Nutrition API Section */
 
 .api-section {
     width: 90%;
@@ -855,7 +761,9 @@ color: #F5F0E8;
     margin-bottom: 15px;
 }
 
-/* Team Section */
+
+/* Contact page */
+
 .team {
     padding: 20px 30px;
 }
@@ -909,7 +817,6 @@ color: #F5F0E8;
     text-decoration: underline;
 }
 
-/* Contact Form */
 .contact-form {
     width: 95%;
     max-width: 1300px;
@@ -938,8 +845,6 @@ color: #F5F0E8;
     padding: 0 10px;
 }
 
-
-/* Reach Us Section */
 .reach-us {
     width: 95%;
     max-width: 1300px;
@@ -961,7 +866,6 @@ color: #F5F0E8;
     margin-bottom: 20px;
 }
 
-/* Embedded Google Map */
 #map iframe {
     width: 100%;
     max-width: 1000px;
@@ -980,15 +884,9 @@ color: #F5F0E8;
 }
 
 
-/* Responsive Design - MOBILE-FIRST
-   All the rules above are the PHONE layout (the default).
-   The media queries below only ADD changes when the screen is bigger:
-     min-width: 481px -> large phones and tablets
-     min-width: 769px -> laptops and desktops                          */
-
-/* Large phones and tablets (481px and wider) */
+/* Large phones and tablets (481px and up) */
 @media (min-width: 481px) {
-    /* Home Page */
+    /* Home page */
     .hero-img {
         width: 60%;
     }
@@ -998,26 +896,28 @@ color: #F5F0E8;
         grid-template-columns: repeat(2, 1fr);
     }
 
-    /* Recipes Page */
+    /* Recipes page */
     #recipes-container {
         grid-template-columns: repeat(2, 1fr);
     }
 
+    /* With 10 recipes the last card ends up alone on its row in the
+       3-column layout, so it goes in the middle column. */
     #recipes-container .recipe-card:last-child {
         grid-column: 2;
     }
 
-    /* Recipe Details Page */
+    /* Details page */
     .gallery {
         grid-template-columns: repeat(2, 1fr);
     }
 
-    /* Nutrition Page */
+    /* Nutrition page */
     #api-container {
         grid-template-columns: repeat(2, 1fr);
     }
 
-    /* Contact Page */
+    /* Contact page */
     .team .cards {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -1028,9 +928,9 @@ color: #F5F0E8;
     }
 }
 
-/* Laptops and desktops (769px and wider) */
+/* Laptops and desktops (769px and up) */
 @media (min-width: 769px) {
-    /* Header: logo, title and menu in one row, no Menu button */
+    /* Header: everything on one row, no menu button */
     .site-header {
         flex-wrap: nowrap;
         padding: 15px 35px;
@@ -1053,7 +953,7 @@ color: #F5F0E8;
         gap: 25px;
     }
 
-    /* Home Page */
+    /* Home page */
     .hero {
         flex-direction: row;
         text-align: left;
@@ -1075,7 +975,7 @@ color: #F5F0E8;
         grid-template-columns: repeat(3, 1fr);
     }
 
-    /* Recipe of the Day: image on the left, video on the right */
+    /* Recipe of the day: image on the left, video on the right, text underneath */
     .recipe-of-day .card {
         grid-template-columns: 40fr 60fr;
     }
@@ -1109,7 +1009,7 @@ color: #F5F0E8;
         grid-row: 4;
     }
 
-    /* Recipes Page */
+    /* Recipes page */
     .recipe-tools {
         width: 85%;
         padding: 20px 40px;
@@ -1119,7 +1019,7 @@ color: #F5F0E8;
         grid-template-columns: repeat(3, 1fr);
     }
 
-    /* Recipe Details Page: two boxes side by side */
+    /* Details page: two boxes per row */
     .description,
     .recipe-info,
     .ingredients,
@@ -1142,12 +1042,12 @@ color: #F5F0E8;
         height: 180px;
     }
 
-    /* Nutrition Page */
+    /* Nutrition page */
     #api-container {
         grid-template-columns: repeat(3, 1fr);
     }
 
-    /* Contact Page */
+    /* Contact page */
     .team .cards {
         grid-template-columns: repeat(3, 1fr);
     }
