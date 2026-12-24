@@ -1066,3 +1066,33 @@ input:focus, select:focus, textarea:focus {
         height: 350px;
     }
 }
+
+/* Register and login pages */
+
+.auth-form {
+    max-width: 480px;
+    margin: 0 auto 40px;
+    box-sizing: border-box;
+}
+
+.auth-form label {
+    display: block;
+    margin: 15px 0 5px;
+}
+
+.auth-form input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.auth-form button {
+    margin-top: 20px;
+}
+
+.form-errors {
+    color: #FF6B6B;
+}
+
+.form-success {
+    color: #7CD992;
+}
