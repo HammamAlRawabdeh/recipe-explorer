@@ -15,19 +15,6 @@ function findInArray(list, value) {
   return -1;
 }
 
-// localStorage can only hold strings, so the favorites list is saved as JSON text.
-function getFavorites() {
-  const saved = localStorage.getItem("favorites");
-  if (saved === null) {
-    return [];
-  }
-  return JSON.parse(saved);
-}
-
-function saveFavorites(list) {
-  localStorage.setItem("favorites", JSON.stringify(list));
-}
-
 function updateFavButton(button, isFavorite) {
   if (isFavorite) {
     button.textContent = "Remove from Favorites";
@@ -100,34 +87,64 @@ if (randomMealBtn !== null && randomMealResult !== null) {
 }
 
 
-// ===== Favorites (recipes and details pages) =====
+// ===== Favorites (every page that has the favorites button) =====
 
-const favButtons = document.querySelectorAll(".fav-btn");
+// The buttons are printed by printFavButton() in includes/favorites.php.
+// data-recipe-id is the recipe, and aria-pressed is "true" if it's a favorite now.
+const favButtons = document.querySelectorAll(".fav-btn[data-recipe-id]");
 
-for (const button of favButtons) {
-  // On recipes.html the name is in the same card as the button.
-  // On the details page it's the heading with id="recipe-name".
-  let nameElement = button.parentElement.querySelector(".recipe-name");
-  if (nameElement === null) {
-    nameElement = document.getElementById("recipe-name");
-  }
-  const recipeName = nameElement.textContent;
+// Saves the change in the database, then updates the button.
+async function toggleFavorite(button) {
+  const isFavorite = button.getAttribute("aria-pressed") === "true";
 
-  // show the right text for recipes saved on an earlier visit
-  updateFavButton(button, findInArray(getFavorites(), recipeName) !== -1);
+  const formData = new FormData();
+  formData.append("recipe_id", button.getAttribute("data-recipe-id"));
+  formData.append("action", isFavorite ? "remove" : "add");
 
-  button.addEventListener("click", function () {
-    const favorites = getFavorites();
-    const index = findInArray(favorites, recipeName);
+  button.disabled = true;     // no double clicks while saving
 
-    if (index === -1) {
-      favorites.push(recipeName);
-    } else {
-      favorites.splice(index, 1);
+  try {
+    const res = await fetch("toggle-favorite.php", { method: "POST", body: formData });
+
+    if (res.status === 401) {     // 401 = not logged in
+      window.location.href = "login.php";
+      return;
     }
 
-    saveFavorites(favorites);
-    updateFavButton(button, index === -1);
+    const data = await res.json();
+    if (data.success) {
+      updateFavButton(button, data.isFavorite);
+      if (!data.isFavorite) {
+        removeFavoriteCard(button);
+      }
+    } else {
+      alert(data.message);
+    }
+  } catch (err) {
+    console.error(err);
+    alert("Sorry, your favorite could not be saved. Please try again.");
+  }
+
+  button.disabled = false;
+}
+
+// On favorites.php a removed recipe also leaves the page. Other pages keep the card.
+function removeFavoriteCard(button) {
+  const favoritesContainer = document.getElementById("favorites-container");
+  if (favoritesContainer === null) {
+    return;
+  }
+
+  button.closest(".recipe-card").remove();
+
+  if (favoritesContainer.querySelector(".recipe-card") === null) {
+    document.getElementById("favorites-empty").hidden = false;
+  }
+}
+
+for (const button of favButtons) {
+  button.addEventListener("click", function () {
+    toggleFavorite(button);
   });
 }
 

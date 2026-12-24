@@ -1,9 +1,11 @@
 <?php
 require_once "includes/session.php";
 require_once "db.php";
+require_once "includes/favorites.php";
 
 $recipes = [];
 $categories = [];
+$favoriteIds = [];
 $error = "";
 
 try {
@@ -17,6 +19,9 @@ try {
                          FROM recipes
                          ORDER BY recipe_name");
     $recipes = $stmt->fetchAll();
+
+    // So each button can start with the right text.
+    $favoriteIds = getFavoriteIds($pdo);
 } catch (PDOException $ex) {
     error_log($ex->getMessage());
     $error = "Sorry, the recipes could not be loaded. Please try again.";
@@ -108,7 +113,7 @@ require "includes/header.php";
           <p>Time: <span class="recipe-time"><?php echo e($recipe["total_time"]); ?></span> min</p>
           <p>Calories: <span class="recipe-calories"><?php echo e($recipe["calories_per_serving"]); ?></span> kcal / serving</p>
           <a href="recipe-details.php?id=<?php echo e($recipe["recipe_id"]); ?>" class="btn">View Details</a>
-          <button type="button" class="btn fav-btn">Add to Favorites</button>
+          <?php printFavButton($recipe["recipe_id"], $favoriteIds); ?>
         </article>
         <?php } ?>
       </div>

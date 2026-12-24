@@ -16,11 +16,12 @@
     <nav class="main-nav">
       <ul class="menu">
         <li><a href="index.html">Home</a></li>
-        <li><a href="recipes.html">Recipes</a></li>
+        <li><a href="recipes.php">Recipes</a></li>
         <li><a href="nutrition.html">Nutrition</a></li>
         <li><a href="contact.html">Contact</a></li>
         <?php if (isLoggedIn()) { ?>
           <li><a href="dashboard.php">Dashboard</a></li>
+          <li><a href="favorites.php">Favorites</a></li>
           <li><a href="logout.php">Logout</a></li>
         <?php } else { ?>
           <li><a href="login.php">Login</a></li>
