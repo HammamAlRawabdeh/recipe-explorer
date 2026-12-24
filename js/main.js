@@ -113,6 +113,13 @@ async function toggleFavorite(button) {
 
     const data = await res.json();
     if (data.success) {
+      // The dashboard has two lists and two numbers, so load it again with the new data.
+      if (document.getElementById("dashboard") !== null) {
+        button.disabled = false;     // Firefox can keep a button disabled after a reload
+        window.location.reload();
+        return;
+      }
+
       updateFavButton(button, data.isFavorite);
       if (!data.isFavorite) {
         removeFavoriteCard(button);
