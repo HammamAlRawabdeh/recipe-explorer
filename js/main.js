@@ -65,24 +65,18 @@ const randomMealBtn = document.getElementById("random-meal-btn");
 const randomMealResult = document.getElementById("random-meal-result");
 
 if (randomMealBtn !== null && randomMealResult !== null) {
-  const meals = [
-    "Chicken Shawarma Sandwich",
-    "Lemon Garlic Chicken Wings",
-    "Beef Burger",
-    "Kofta Burgers",
-    "Baked Salmon",
-    "Prawn Stir-Fry",
-    "Vegetable Shepherd's Pie",
-    "Falafel Pita Sandwich",
-    "Chocolate Gateau",
-    "Passion Fruit Mousse"
-  ];
+  // index.php puts the recipes from the database here: [{ id: 1, name: "..." }, ...]
+  const meals = JSON.parse(randomMealBtn.getAttribute("data-meals"));
 
   randomMealBtn.addEventListener("click", function () {
     // a random whole number from 0 to meals.length - 1
     const index = Math.floor(Math.random() * meals.length);
-    randomMealResult.innerHTML = "Today you should try: <strong>" + meals[index] +
-      "</strong>. <a href=\"recipes.html\">Find it in our recipes</a>";
+    if (meals.length === 0) {
+      randomMealResult.textContent = "Sorry, there are no recipes right now.";
+      return;
+    }
+    randomMealResult.innerHTML = "Today you should try: <strong>" + meals[index].name +
+      "</strong>. <a href=\"recipe-details.php?id=" + meals[index].id + "\">See the recipe</a>";
   });
 }
 
@@ -329,7 +323,7 @@ if (servingsInput !== null) {
   const calTotal = document.getElementById("cal-total");
   const qtySpans = document.querySelectorAll(".qty");
 
-  // The amounts in the HTML are for 2 servings. We keep a copy of them,
+  // The amounts on the page are for the recipe's own servings. We keep a copy of them,
   // so every change is calculated from the originals.
   const originalServings = Number(servingsInput.value);
   const originalQuantities = [];
@@ -364,7 +358,8 @@ if (servingsInput !== null) {
     servingsError.textContent = "";
 
     for (let i = 0; i < qtySpans.length; i++) {
-      qtySpans[i].textContent = originalQuantities[i] * servings / originalServings;
+      const quantity = originalQuantities[i] * servings / originalServings;
+      qtySpans[i].textContent = Math.round(quantity * 100) / 100;   // 0.33 and not 0.3333333
     }
     servingsCount.textContent = servings;
     calTotal.textContent = (caloriesPerServing * servings) + " kcal";

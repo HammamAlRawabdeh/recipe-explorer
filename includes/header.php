@@ -8,17 +8,17 @@
 </head>
 <body>
   <header class="site-header">
-    <a href="index.html" class="logo">
+    <a href="index.php" class="logo">
       <img src="images/logo.png" alt="Recipe Explorer logo" width="60">
     </a>
     <h1 class="site-title">Recipe Explorer</h1>
     <button type="button" id="menu-btn" class="burger">&#9776; Menu</button>
     <nav class="main-nav">
       <ul class="menu">
-        <li><a href="index.html">Home</a></li>
+        <li><a href="index.php">Home</a></li>
         <li><a href="recipes.php">Recipes</a></li>
-        <li><a href="nutrition.html">Nutrition</a></li>
-        <li><a href="contact.html">Contact</a></li>
+        <li><a href="nutrition.php">Nutrition</a></li>
+        <li><a href="contact.php">Contact</a></li>
         <?php if (isLoggedIn()) { ?>
           <li><a href="dashboard.php">Dashboard</a></li>
           <li><a href="favorites.php">Favorites</a></li>

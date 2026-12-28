@@ -1,28 +1,9 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Recipe Explorer | Contact</title>
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-  <header class="site-header">
-    <a href="index.html" class="logo">
-      <img src="images/logo.png" alt="Recipe Explorer logo" width="60">
-    </a>
-    <h1 class="site-title">Recipe Explorer</h1>
-    <button type="button" id="menu-btn" class="burger">&#9776; Menu</button>
-    <nav class="main-nav">
-      <ul class="menu">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="recipes.html">Recipes</a></li>
-        <li><a href="recipe-details.html">Recipe Details</a></li>
-        <li><a href="nutrition.html">Nutrition</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-    </nav>
-  </header>
+<?php
+require_once "includes/session.php";
+
+$pageTitle = "Contact";
+require "includes/header.php";
+?>
 
   <main>
     <section class="page-intro">
@@ -62,7 +43,7 @@
 
     <section class="contact-form">
       <h2>Send Us a Message</h2>
-      <form id="contact-form" action="contact.html" method="post">
+      <form id="contact-form" action="contact.php" method="post">
         <fieldset>
           <legend>Your Information</legend>
 
@@ -150,21 +131,4 @@
     </section>
   </main>
 
-  <footer class="site-footer">
-    <section class="footer-contact">
-      <h2>Contact Us</h2>
-      <p>Email: <a href="mailto:lay20231070@std.psut.edu.jo">lay20231070@std.psut.edu.jo</a></p>
-      <p>Princess Sumaya University for Technology, Amman, Jordan</p>
-    </section>
-    <section class="footer-social">
-      <h2>Follow Us</h2>
-      <ul class="social-links">
-        <li><a href="https://www.instagram.com/recipe.explorer.jo/" target="_blank">Instagram @recipe.explorer.jo</a></li>
-      </ul>
-    </section>
-    <p class="copyright">&copy; 2026 Recipe Explorer &ndash; Group 11, PSUT. All rights reserved.</p>
-  </footer>
-
-  <script src="js/main.js"></script>
-</body>
-</html>
+<?php require "includes/footer.php"; ?>
