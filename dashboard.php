@@ -4,11 +4,18 @@ requireLogin();         // visitors who are not logged in stop here
 
 require_once "db.php";
 require_once "includes/favorites.php";
+require_once "includes/reviews.php";
 
 $favoriteIds = [];
 $favoriteRecipes = [];
 $availableRecipes = [];
 $reviewCount = 0;
+$myReviews = [];
+$allRecipes = [];
+$selectedRecipe = null;     // the recipe chosen in the reviews section
+$rating = "";
+$reviewText = "";
+$reviewError = "";
 $error = "";
 
 try {
@@ -18,6 +25,15 @@ try {
     $stmt = $pdo->prepare("SELECT COUNT(*) FROM reviews WHERE user_id = ?");
     $stmt->execute([$_SESSION["user_id"]]);
     $reviewCount = $stmt->fetchColumn();
+
+    // The reviews this user wrote, newest first. JOIN gets the recipe names.
+    $stmt = $pdo->prepare("SELECT reviews.review_id, reviews.rating, reviews.review_text, recipes.recipe_name
+                           FROM reviews
+                           JOIN recipes ON recipes.recipe_id = reviews.recipe_id
+                           WHERE reviews.user_id = :user_id
+                           ORDER BY reviews.review_id DESC");
+    $stmt->execute([":user_id" => $_SESSION["user_id"]]);
+    $myReviews = $stmt->fetchAll();
 
     // One query for all recipes with their ratings (from all users).
     // LEFT JOIN also keeps the recipes that have no reviews.
@@ -32,7 +48,8 @@ try {
                          ORDER BY recipe_name");
 
     // Put each recipe in one of the two lists.
-    foreach ($stmt->fetchAll() as $recipe) {
+    $allRecipes = $stmt->fetchAll();
+    foreach ($allRecipes as $recipe) {
         if (in_array($recipe["recipe_id"], $favoriteIds)) {
             $favoriteRecipes[] = $recipe;
         } else {
@@ -42,6 +59,35 @@ try {
 } catch (PDOException $ex) {
     error_log($ex->getMessage());
     $error = "Sorry, your dashboard could not be loaded. Please try again.";
+}
+
+// The recipe for the reviews section: dashboard.php?recipe_id=3
+if (isset($_GET["recipe_id"])) {
+    foreach ($allRecipes as $recipe) {
+        if ($recipe["recipe_id"] == $_GET["recipe_id"]) {
+            $selectedRecipe = $recipe;
+        }
+    }
+}
+
+// Save the review, only when the review form is sent.
+if ($selectedRecipe && $_SERVER["REQUEST_METHOD"] === "POST") {
+    $rating = $_POST["rating"] ?? "";
+    $reviewText = getReviewText();
+    $reviewError = checkReview($rating, $reviewText);
+
+    if ($reviewError === "") {
+        try {
+            addReview($pdo, $selectedRecipe["recipe_id"], $rating, $reviewText);
+
+            // Open the page again, so Refresh does not send the same review twice.
+            header("Location: dashboard.php?recipe_id=" . $selectedRecipe["recipe_id"] . "&reviewed=1#dashboard-reviews");
+            exit;
+        } catch (PDOException $ex) {
+            error_log($ex->getMessage());
+            $reviewError = "Sorry, your review could not be saved. Please try again.";
+        }
+    }
 }
 
 // Returns e.g. "Rating: 4.5 / 5 (2 reviews)", or "No reviews yet".
@@ -120,8 +166,65 @@ require "includes/header.php";
       </div>
     </section>
 
-    <!-- ===== REVIEWS (part 2): the review form and the React reviews list go here ===== -->
-    <section id="dashboard-reviews"></section>
+    <section class="contact-form auth-form" id="dashboard-reviews">
+      <h2>Recipe Reviews</h2>
+
+      <!-- Step 1: choose a recipe. method="get" puts it in the link: dashboard.php?recipe_id=3 -->
+      <form action="dashboard.php#dashboard-reviews" method="get">
+        <label for="recipe-id">Choose a recipe:</label>
+        <select id="recipe-id" name="recipe_id" required>
+          <option value="">-- Choose a recipe --</option>
+          <?php foreach ($allRecipes as $recipe) { ?>
+            <option value="<?php echo e($recipe["recipe_id"]); ?>" <?php if ($selectedRecipe && $selectedRecipe["recipe_id"] == $recipe["recipe_id"]) { echo "selected"; } ?>><?php echo e($recipe["recipe_name"]); ?></option>
+          <?php } ?>
+        </select>
+        <button type="submit">Show Reviews</button>
+      </form>
+
+      <!-- Step 2: write a review for this recipe and see its reviews -->
+      <?php if ($selectedRecipe) { ?>
+        <h3><?php echo e($selectedRecipe["recipe_name"]); ?></h3>
+        <p><?php echo e(getRatingText($selectedRecipe)); ?></p>
+
+        <?php if (isset($_GET["reviewed"]) && $reviewError === "") { ?>
+          <p class="form-success" role="status">Thank you! Your review was saved.</p>
+        <?php } ?>
+        <?php if ($reviewError !== "") { ?>
+          <p class="form-errors" role="alert"><?php echo e($reviewError); ?></p>
+        <?php } ?>
+
+        <form action="dashboard.php?recipe_id=<?php echo e($selectedRecipe["recipe_id"]); ?>#dashboard-reviews" method="post">
+          <fieldset>
+            <legend>Write a Review</legend>
+            <?php printReviewFields($rating, $reviewText); ?>
+            <button type="submit">Send Review</button>
+          </fieldset>
+        </form>
+
+        <!-- Abdullah: the same React reviews list as in recipe-details.php goes inside this div -->
+        <div id="reviews-list" data-recipe-id="<?php echo e($selectedRecipe["recipe_id"]); ?>"></div>
+      <?php } ?>
+    </section>
+
+    <section class="featured" id="my-reviews">
+      <h2>My Reviews</h2>
+      <?php if (isset($_GET["updated"])) { ?>
+        <p class="page-intro form-success" role="status">Your review was updated.</p>
+      <?php } ?>
+      <?php if (count($myReviews) === 0) { ?>
+        <p class="page-intro">You have not written any reviews yet.</p>
+      <?php } ?>
+      <div class="cards">
+        <?php foreach ($myReviews as $review) { ?>
+        <article class="card recipe-card">
+          <h3><?php echo e($review["recipe_name"]); ?></h3>
+          <p>Your rating: <?php echo e($review["rating"]); ?> / 5</p>
+          <p><?php echo e($review["review_text"]); ?></p>
+          <a href="edit-review.php?id=<?php echo e($review["review_id"]); ?>" class="btn">Edit Review</a>
+        </article>
+        <?php } ?>
+      </div>
+    </section>
     <?php } ?>
   </main>
 
